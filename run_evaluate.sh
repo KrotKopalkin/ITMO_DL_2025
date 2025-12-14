@@ -1,8 +1,10 @@
 #!/bin/bash
-nohup venv/bin/python3 scripts/evaluate.py \
-    --data_folder data/folds/fold_1 \
+nohup python3 scripts/evaluate.py \
+    --data_folder data/folds/fold_2 \
     --model_path models/best_model.pth \
+    --model_name MLPWithBNDropout \
     --batch_size 64 \
-    --hidden_size 256 \
-    --num_layers 3 \
+    --hidden_size 128 \
+    --num_layers 6 \
+    --dropout_rate 0.5 \
     > evaluate.log 2>&1 &

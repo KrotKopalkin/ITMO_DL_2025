@@ -13,6 +13,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from src.data.base_dataset import BaseDataset
 from src.models.base_mlp import BaseMLP
+from src.models.mlp_with_bn_dropout import MLPWithBNDropout
 
 def main(args):
     # Load data from folds
@@ -37,7 +38,13 @@ def main(args):
 
     # Initialize model, optimizer, and loss function
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    model = BaseMLP(input_size=X_train.shape[1], hidden_size=args.hidden_size, output_size=1, num_layers=args.num_layers)
+    if args.model_name == 'BaseMLP':
+        model = BaseMLP(input_size=X_train.shape[1], hidden_size=args.hidden_size, output_size=1, num_layers=args.num_layers)
+    elif args.model_name == 'MLPWithBNDropout':
+        model = MLPWithBNDropout(input_size=X_train.shape[1], hidden_size=args.hidden_size, output_size=1, num_layers=args.num_layers, dropout_rate=args.dropout_rate)
+    else:
+        raise ValueError(f"Unknown model name: {args.model_name}")
+    print(model)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
     criterion = torch.nn.BCELoss()
     model.to(device)
@@ -124,11 +131,13 @@ if __name__ == '__main__':
     parser.add_argument('--data_folder', type=str, default='data/folds/fold_1', help='Path to the folder with pre-split data.')
     parser.add_argument('--model_path', type=str, default='models/best_model.pth', help='Path to save the best model.')
     parser.add_argument('--plot_path', type=str, default='plots/metrics_plot.png', help='Path to save the metrics plot.')
+    parser.add_argument('--model_name', type=str, default='BaseMLP', choices=['BaseMLP', 'MLPWithBNDropout'], help='The name of the model to use.')
     parser.add_argument('--batch_size', type=int, default=32, help='Input batch size for training.')
     parser.add_argument('--num_epochs', type=int, default=10, help='Number of epochs to train.')
     parser.add_argument('--learning_rate', type=float, default=0.001, help='Learning rate for the optimizer.')
     parser.add_argument('--hidden_size', type=int, default=128, help='Number of neurons in the hidden layer.')
     parser.add_argument('--num_layers', type=int, default=2, help='Number of linear layers in the model.')
+    parser.add_argument('--dropout_rate', type=float, default=0.5, help='Dropout rate for the MLPWithBNDropout model.')
     parser.add_argument('--eval_every', type=int, default=1, help='Evaluate on the validation set every n epochs.')
     args = parser.parse_args()
     main(args)

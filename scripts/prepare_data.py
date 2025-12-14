@@ -13,7 +13,7 @@ def prepare_data(args):
 
     # Load data
     df = pd.read_csv(args.data_path)
-
+    df = df.drop_duplicates(df.columns[:-1])
     # Split data
     X = df.drop('Class', axis=1)
     y = df['Class']

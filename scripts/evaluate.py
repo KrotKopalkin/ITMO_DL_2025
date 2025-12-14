@@ -5,6 +5,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import torch
 from src.models.base_mlp import BaseMLP
+from src.models.mlp_with_bn_dropout import MLPWithBNDropout
 from torch.utils.data import DataLoader
 from sklearn.metrics import classification_report
 import pandas as pd
@@ -29,7 +30,12 @@ def main(args):
 
     # Load the trained model
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    model = BaseMLP(input_size=X_test.shape[1], hidden_size=args.hidden_size, output_size=1, num_layers=args.num_layers)
+    if args.model_name == 'BaseMLP':
+        model = BaseMLP(input_size=X_test.shape[1], hidden_size=args.hidden_size, output_size=1, num_layers=args.num_layers)
+    elif args.model_name == 'MLPWithBNDropout':
+        model = MLPWithBNDropout(input_size=X_test.shape[1], hidden_size=args.hidden_size, output_size=1, num_layers=args.num_layers, dropout_rate=args.dropout_rate)
+    else:
+        raise ValueError(f"Unknown model name: {args.model_name}")
     model.load_state_dict(torch.load(args.model_path))
     model.to(device)
     model.eval()
@@ -51,8 +57,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Evaluate a simple MLP model.')
     parser.add_argument('--data_folder', type=str, default='data/folds/fold_1', help='Path to the folder with pre-split data.')
     parser.add_argument('--model_path', type=str, default='models/best_model.pth', help='Path to the trained model.')
+    parser.add_argument('--model_name', type=str, default='BaseMLP', choices=['BaseMLP', 'MLPWithBNDropout'], help='The name of the model to use.')
     parser.add_argument('--batch_size', type=int, default=32, help='Input batch size for evaluation.')
     parser.add_argument('--hidden_size', type=int, default=128, help='Number of neurons in the hidden layer.')
     parser.add_argument('--num_layers', type=int, default=2, help='Number of linear layers in the model.')
+    parser.add_argument('--dropout_rate', type=float, default=0.5, help='Dropout rate for the MLPWithBNDropout model.')
     args = parser.parse_args()
     main(args)

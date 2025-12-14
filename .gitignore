@@ -92,3 +92,4 @@ venv.bak/
 
 # Models
 models/
+!src/models/
