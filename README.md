@@ -1,48 +1,65 @@
-# ITMO Deep Learning Course - Homework 1
+# Решение домашнего задания по PyTorch Lightning
 
-This repository contains the solution for the first homework of the ITMO Deep Learning course.
+Этот проект содержит решение для классификации изображений из датасета FashionMNIST с использованием PyTorch Lightning, структурированное по принципам классических DS-проектов.
 
-## Project Structure
+## Структура проекта
 
-```
-ITMO_DL_2025/
-|
-├── data/
-│   └── cybersequrity.csv
-|
-├── src/
-│   ├── data/
-│   │   ├── __init__.py
-│   │   ├── abstract_dataset.py
-│   │   └── base_dataset.py
-│   │
-│   ├── models/
-│   │   ├── __init__.py
-│   │   ├── abstract_model.py
-│   │   └── base_mlp.py
-│   │
-│   ├── training/
-│   │   ├── __init__.py
-│   │   ├── abstract_trainer.py
-│   │   └── base_trainer.py
-│   │
-│   └── utils/
-│       └── __init__.py
-|
-├── notebooks/
-│   └── hw_1_eda_and_baseline.ipynb
-|
-├── scripts/
-│   ├── __init__.py
-│   ├── train.py
-│   └── evaluate.py
-|
-├── .gitignore
-└── README.md
+- `data/`: Директория для хранения данных (создается автоматически).
+- `notebooks/`: Содержит Jupyter Notebooks для экспериментов.
+  - `train.ipynb`: Ноутбук для интерактивного обучения и тестирования модели.
+- `scripts/`: Содержит скрипты для запуска.
+  - `train.py`: Скрипт для обучения и тестирования модели.
+- `src/`: Содержит основной исходный код.
+  - `data.py`: Модуль `FashionMNISTDataModule` для работы с данными.
+  - `model.py`: Модуль `FashionMNISTModel` с архитектурой модели.
+  - `config.py`: Файл с основными гиперпараметрами и конфигурациями.
+- `tb_logs/`: Директория для логов TensorBoard (создается автоматически).
+- `interpretation.md`: Анализ и ожидаемая интерпретация процесса обучения.
+- `task.md`: Исходное описание задачи.
+- `.gitignore`: Стандартный файл для исключения ненужных файлов из Git.
+- `README.md`: Этот файл.
+
+## Требования
+
+Для запуска проекта вам потребуются следующие библиотеки:
+- `torch`
+- `torchvision`
+- `pytorch-lightning`
+- `torchmetrics`
+- `notebook` (для запуска Jupyter Notebook)
+
+Вы можете установить их с помощью pip:
+```bash
+pip install torch torchvision pytorch-lightning torchmetrics notebook
 ```
 
-## How to run
+## Как запустить
 
-1.  Install dependencies: `pip install -r requirements.txt` (You will need to create this file)
-2.  Run training: `python scripts/train.py`
-3.  Run evaluation: `python scripts/evaluate.py`
+Вы можете запустить обучение одним из двух способов:
+
+### 1. Через скрипт
+
+Этот способ подходит для автоматического запуска.
+
+```bash
+python3 scripts/train.py
+```
+
+### 2. Через Jupyter Notebook
+
+Этот способ хорош для интерактивного анализа и экспериментов.
+
+1.  Запустите Jupyter Notebook:
+    ```bash
+    jupyter notebook
+    ```
+2.  В открывшемся интерфейсе браузера перейдите в папку `notebooks/`.
+3.  Откройте `train.ipynb` и выполняйте ячейки по порядку.
+
+### Просмотр результатов
+
+После обучения (любым из способов) вы можете просмотреть графики в TensorBoard:
+```bash
+tensorboard --logdir tb_logs/
+```
+Откройте указанный URL (обычно `http://localhost:6006/`) в вашем браузере.
