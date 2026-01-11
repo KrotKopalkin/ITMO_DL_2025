@@ -90,6 +90,7 @@ venv.bak/
 # mypy
 .mypy_cache/
 
-# Models
-models/
-!src/models/
+#uv
+uv.lock
+
+lightning_logs/
