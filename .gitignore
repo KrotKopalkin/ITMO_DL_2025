@@ -90,3 +90,8 @@ celerybeat-schedule
 
 # Logs
 *.log
+
+# Models
+**/results/
+**/toxicity_model_result/
+**/toxicity_model_result_e5/
