@@ -1,7 +1,8 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
+*.o
+*.so
 
 # C extensions
 *.so
@@ -20,6 +21,8 @@ parts/
 sdist/
 var/
 wheels/
+pip-wheel-metadata/
+share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
@@ -45,38 +48,10 @@ htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
-*.log
+*.py,cover
 .hypothesis/
 .pytest_cache/
-
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IDEs
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
+cover/
 
 # Environments
 .env
@@ -87,9 +62,31 @@ ENV/
 env.bak/
 venv.bak/
 
-# mypy
-.mypy_cache/
+# Lock files
+uv.lock
+poetry.lock
+Pipfile.lock
 
-# Models
-models/
-!src/models/
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# celery beat
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# VSCode
+.vscode/
+
+# JetBrains
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
